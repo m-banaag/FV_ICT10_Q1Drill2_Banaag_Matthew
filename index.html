@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <title>My Basic Info</title>
+
+    <style>
+        body {
+            background-color: #141519;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .container{
+            background:url("https://wallpapers.com/images/hd/dark-gray-background-31zgslm940epcocw.jpg");
+            border: 1px solid gray;
+            border-radius: 10px; ;
+            background-size: cover;
+            background-position: center;
+            padding: 10px;
+        }
+        input[type="number"], input[type="text"] {
+            padding: 5px;
+            margin: 10px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+            width: 300px;
+            font-size: 20px;
+            background-color:#141519;
+            color: white;
+        }
+
+        h1{
+            font-size: 40px;
+        }
+
+        button{
+            padding: 10px 20px;
+            font-size: 20px;
+            border: 1px solid white;
+            border-radius: 5px;
+            background-color: #009696;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" >
+        <h1>My Basic Info</h1>
+        <hr style="border: 1px solid gray; width: 80%; margin: 20px auto;">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" placeholder="Enter your name..." autocomplete="off"/><br>
+        <label for="age">Age:</label><br>
+        <input type="number" id="age" placeholder="Enter your age..." min="0" autocomplete="off"/><br>
+        <label for="school">School:</label><br>
+        <input type="text" id="school" placeholder="Enter your school..." autocomplete="off"/><br>
+        <button type="submit" py-click="genmessage">Create Message</button><br>
+    </div>
+
+    <br>
+
+    <div class="container">
+        <h1>Student Profile:</h1>
+        <div id="output1" align="center">
+            <!-- Profile information will be shown here -->
+        </div>
+        <h2>Notes:</h2>
+        <div id="output2" align="center">
+            <!-- Profile information will be shown here -->
+        </h2>
+    </div>
+
+    <py-config> [[fetch]]
+    files = ["main.py"]
+    </py-config>
+    <script type="py" src="main.py"></script>    
+</body>
+
+</html>
